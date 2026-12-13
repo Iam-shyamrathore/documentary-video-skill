@@ -1,0 +1,18 @@
+{
+  "lane": "",
+  "title": "",
+  "object": "",
+  "viewer_stake": "",
+  "payment": "",
+  "demonstration": "",
+  "countercase": "",
+  "advertiser_fit": "",
+  "limitations": "",
+  "snapshot": "research/economics/sample",
+  "comparisons": [],
+  "cost": {"cash_usd": 0, "hours": 0, "hourly_usd": 0, "test_views": 0, "rpm_scenarios": [0, 3, 6]},
+  "sources": [
+    {"id":"A","kind":"primary","url":"","locator":"","claim":""},
+    {"id":"B","kind":"independent","url":"","locator":"","claim":""}
+  ]
+}

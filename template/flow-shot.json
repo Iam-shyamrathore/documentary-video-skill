@@ -1,0 +1,21 @@
+{
+  "editorial": {
+    "purpose": "Bridge from homework to practice. Illustrative props only, not a historical record.",
+    "label": "AI reconstruction",
+    "format": "16:9",
+    "video_status": "proposal only; requires approval"
+  },
+  "image": {
+    "subject": "One worn orange basketball resting against the leg of a kitchen chair. Flattened pebble grain at the seams, one pale scuff on the upper left panel.",
+    "environment": "Ordinary early-1990s Ohio kitchen, honey oak chair, dull cream linoleum, a canvas school bag slightly out of focus behind the chair.",
+    "lighting": "Soft daylight from camera left through a thin curtain. Diffuse reflection on the floor, dark contact shadow directly beneath the ball.",
+    "camera": "Observational 16:9 color photograph, 40 mm equivalent, camera 30 cm above the floor. Focus on the seam, not the back wall.",
+    "composition": "Ball on the right third, clear floor on the left for editorial text. Chair leg behind the ball. Keep the ball fully in frame.",
+    "realism": "Quiet natural colors, minor wear on the chair and uneven floor sheen. No people, visible writing, logos, modern electronics, studio lighting or plastic CGI finish."
+  },
+  "motion": {
+    "action": "Use the approved still as the start frame. A thin curtain shifts once in a breeze, gently changing the patch of daylight across the floor.",
+    "camera": "Locked camera, fixed focus. Hold the final composition.",
+    "preserve": "The ball stays still. Preserve the seams, scuff, chair geometry, school bag and contact shadow. No dialogue. NO SUBTITLES, NO CAPTIONS, NO TEXT OF ANY KIND ON SCREEN."
+  }
+}

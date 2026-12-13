@@ -1,0 +1,191 @@
+{
+  "schema_version": 2,
+  "study_id": "channel-identity",
+  "as_of": "2026-12-13",
+  "business_outcome": "Choose a distinctive channel name and design its identity.",
+  "dispatch_context": "YouTube channel identity for the hidden business of everyday things, following the remote thumbnail study.",
+  "request_mode_contract": {
+    "basis": {
+      "kind": "user",
+      "path": "sources/requests/identity-request.txt",
+      "sha256": "1c2524428ca7a467f2e8be6f07ffc5b8bc07fc20d6ee74d1822288e8ed8cf791",
+      "quote": "Now let's make a channel identity. A channel logo, channel banner, channel name. Do the similar kind of research. Let's do it.",
+      "locator": "user turn"
+    },
+    "interpretation": "No provider was specified.",
+    "modes": []
+  },
+  "decision_questions": [
+    {
+      "id": "Q1",
+      "question": "Which naming and avatar/banner patterns help position the channel and fit public YouTube crops?"
+    }
+  ],
+  "lanes": [
+    {
+      "lane_id": "originals",
+      "provider": "direct",
+      "mode": "primary-source",
+      "task_id": "Q1",
+      "prompt": "YouTube channel identity for the hidden business of everyday things, following the remote thumbnail study. Which naming and avatar/banner patterns help position the channel and fit public YouTube crops?"
+    }
+  ],
+  "continuation": {
+    "schema_version": 1,
+    "sources": [
+      {
+        "source_id": "prior",
+        "path": "../thumbs/claims.jsonl",
+        "sha256": "f5124ffc4341bb04671d5ea6a9132967a2662ab301374609ec6a8524bf6c6168"
+      }
+    ],
+    "claims": [
+      {
+        "context_id": "K1",
+        "source_id": "prior",
+        "claim_id": "C1",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K2",
+        "source_id": "prior",
+        "claim_id": "C2",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K3",
+        "source_id": "prior",
+        "claim_id": "C3",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K4",
+        "source_id": "prior",
+        "claim_id": "C4",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K5",
+        "source_id": "prior",
+        "claim_id": "C5",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K6",
+        "source_id": "prior",
+        "claim_id": "C6",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K7",
+        "source_id": "prior",
+        "claim_id": "C7",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K8",
+        "source_id": "prior",
+        "claim_id": "C8",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K9",
+        "source_id": "prior",
+        "claim_id": "C9",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K10",
+        "source_id": "prior",
+        "claim_id": "C10",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K11",
+        "source_id": "prior",
+        "claim_id": "C11",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K12",
+        "source_id": "prior",
+        "claim_id": "C12",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K13",
+        "source_id": "prior",
+        "claim_id": "C13",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K14",
+        "source_id": "prior",
+        "claim_id": "C14",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K15",
+        "source_id": "prior",
+        "claim_id": "C15",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K16",
+        "source_id": "prior",
+        "claim_id": "C16",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K17",
+        "source_id": "prior",
+        "claim_id": "C17",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K18",
+        "source_id": "prior",
+        "claim_id": "C18",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K19",
+        "source_id": "prior",
+        "claim_id": "C19",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      },
+      {
+        "context_id": "K20",
+        "source_id": "prior",
+        "claim_id": "C20",
+        "disposition": "excluded",
+        "reason": "Individual video design and A/B policy do not establish channel branding."
+      }
+    ],
+    "questions": [
+      {
+        "task_id": "Q1",
+        "status": "unknown",
+        "reason": "No prior channel art inspection"
+      }
+    ]
+  }
+}

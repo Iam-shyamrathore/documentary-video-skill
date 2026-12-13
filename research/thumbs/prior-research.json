@@ -1,0 +1,32 @@
+{
+  "catalog": "../../studies.jsonl",
+  "catalog_sha256": "00d2acc06996ced5cf77e05f7326d0170b8bcc5fdd9f8d63ad845a29c6338bfc",
+  "searched_at": "2026-12-13T16:05:48.169322+00:00",
+  "query": "everyday-economics",
+  "matches": [
+    {
+      "study_id": "everyday-economics",
+      "path": "research/economics",
+      "coverage": "recorded-only",
+      "artifact_report_integrity": "not-checked",
+      "current_gaps": [],
+      "as_of": "2026-12-13",
+      "business_outcome": "Choose a mass-market niche with sustainable production economics.",
+      "recorded_lane_coverage": {
+        "coverage": "finalized",
+        "request_mode_coverage": {
+          "status": "recorded-inventory-matched",
+          "requests": [],
+          "semantic_completeness": "requires-original-request-review"
+        },
+        "deferred_lanes": []
+      },
+      "query_match": "matched",
+      "source_matches": [],
+      "claim_matches": [],
+      "match_truncated": false,
+      "decision": "reuse",
+      "reason": "Reuse dated channel listings and peer calculations only. Fetch images directly; do not infer past thumbnails or CTR."
+    }
+  ]
+}

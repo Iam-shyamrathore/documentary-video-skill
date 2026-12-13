@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "study_id": "remote-thumbnail-study",
+  "as_of": "2026-12-13",
+  "business_outcome": "Design three testable remote thumbnails.",
+  "dispatch_context": "YouTube hidden business of everyday things; TV remote buttons.",
+  "request_mode_contract": {
+    "basis": {
+      "kind": "user",
+      "path": "sources/requests/thumb-request.txt",
+      "sha256": "4f8258237f961d2bb2194347856ed408975ef80faa043d0fde1f19d797d183eb",
+      "quote": "Now let's up our thumbnail game. Go and read viral videos which got millions of views in this niche and see how they are creating thumbnails. If you can find that, if you can't make exact thumbnails like them, you can give me a prompt to generate those thumbnails.",
+      "locator": "user turn"
+    },
+    "interpretation": "No provider was specified.",
+    "modes": []
+  },
+  "decision_questions": [
+    {
+      "id": "Q1",
+      "question": "Which visual devices recur on breakout videos and which apply to the remote?"
+    }
+  ],
+  "lanes": [
+    {
+      "lane_id": "originals",
+      "provider": "direct",
+      "mode": "primary-source",
+      "task_id": "Q1",
+      "prompt": "YouTube hidden business of everyday things; TV remote buttons. Which visual devices recur on breakout videos and which apply to the remote?\n\n<!-- research-continuation:v1 -->\n{\n  \"claims\": [\n    {\n      \"context_id\": \"K1\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Rounded public lifetime counts are not RPM or predictions.\",\n        \"claim_id\": \"C1\",\n        \"locator\": \"tools/outliers.py, sample/ranked.csv, peer IDs\",\n        \"recorded_at\": \"2026-12-13T14:54:40.103881+00:00\",\n        \"source_ids\": [\n          \"c9039ff17dbc7c21e0dc\",\n          \"45b3941abb80df07fc2e\",\n          \"229cbf6b53156b4d89b9\",\n          \"bde7dd5510c2ca06c377\",\n          \"ba986e792fe030951aff\",\n          \"cbf39478a118586b42cf\",\n          \"17e9b62ad9eda16aaea9\",\n          \"4b1fcb55abeecb6b8542\",\n          \"ff766ed01e618c69be69\",\n          \"a60168c41ef8512730d4\",\n          \"87eb6a1d520df4211d34\",\n          \"8e09b3eb0737d14c1a9f\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"12 channel snapshots, 561 usable long videos, 445 comparable, 57 at 2x or better.\"\n      },\n      \"source_id\": \"prior\"\n    },\n    {\n      \"context_id\": \"K2\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Private geography and actual outcomes unknown.\",\n        \"claim_id\": \"C2\",\n        \"locator\": \"RPM vs CPM\",\n        \"recorded_at\": \"2026-12-13T14:54:40.213271+00:00\",\n        \"source_ids\": [\n          \"97291c375ebee96d1aa9\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"RPM includes non-ad revenue and all views after share.\"\n      },\n      \"source_id\": \"prior\"\n    },\n    {\n      \"context_id\": \"K3\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Not our niche or forecast.\",\n        \"claim_id\": \"C3\",\n        \"locator\": \"February 2025 opening\",\n        \"recorded_at\": \"2026-12-13T14:54:40.319696+00:00\",\n        \"source_ids\": [\n          \"da6a817d126ef601955b\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Six creators reported $3-6 long form RPM.\"\n      },\n      \"source_id\": \"prior\"\n    },\n    {\n      \"context_id\": \"K4\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Self-reports across different years.\",\n        \"claim_id\": \"C4\",\n        \"locator\": \"Medians by niche\",\n        \"recorded_at\": \"2026-12-13T14:54:40.425408+00:00\",\n        \"source_ids\": [\n          \"fd733f3ab5fa10ce4774\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Business $8.44 and tech $5.50 in tiny historical samples.\"\n      },\n      \"source_id\": \"prior\"\n    },\n    {\n      \"context_id\": \"K5\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"No deal or fee verified.\",\n        \"claim_id\": \"C5\",\n        \"locator\": \"Description line one\",\n        \"recorded_at\": \"2026-12-13T14:54:40.532841+00:00\",\n        \"source_ids\": [\n          \"b811538e255772bc227f\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Modern MBA promotes NetSuite in a buffet film.\"\n      },\n      \"source_id\": \"prior\"\n    },\n    {\n      \"context_id\": \"K6\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"No deal or fee verified.\",\n        \"claim_id\": \"C6\",\n        \"locator\": \"Description line one\",\n        \"recorded_at\": \"2026-12-13T14:54:40.641487+00:00\",\n        \"source_ids\": [\n          \"4b9ca13b45ad99720b90\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Modern MBA promotes NetSuite in a gym film.\"\n      },\n      \"source_id\": \"prior\"\n    },\n    {\n      \"context_id\": \"K7\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Eligibility remains a platform decision.\",\n        \"claim_id\": \"C7\",\n        \"locator\": \"Inauthentic content\",\n        \"recorded_at\": \"2026-12-13T14:54:40.750348+00:00\",\n        \"source_ids\": [\n          \"d9ad3569da502ff821e8\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Mass-produced repetitive content risks ineligibility.\"\n      },\n      \"source_id\": \"prior\"\n    },\n    {\n      \"context_id\": \"K8\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"No per-button price or causal attribution.\",\n        \"claim_id\": \"C8\",\n        \"locator\": \"Printed page 3 and gross profit table\",\n        \"recorded_at\": \"2026-12-13T14:54:40.857043+00:00\",\n        \"source_ids\": [\n          \"ddac516da8dc3c14763d\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Roku sells branded app buttons. FY25 segment gross profits include devices -82.02M and platform 2156.444M USD.\"\n      },\n      \"source_id\": \"prior\"\n    },\n    {\n      \"context_id\": \"K9\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Different firm and period.\",\n        \"claim_id\": \"C9\",\n        \"locator\": \"Platform Plus description\",\n        \"recorded_at\": \"2026-12-13T14:54:40.964096+00:00\",\n        \"source_ids\": [\n          \"9fbfd5b5a3ae338e9fed\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Vizio also had remote button deals.\"\n      },\n      \"source_id\": \"prior\"\n    },\n    {\n      \"context_id\": \"K10\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Not a valuation of buttons.\",\n        \"claim_id\": \"C10\",\n        \"locator\": \"February 2024 announcement\",\n        \"recorded_at\": \"2026-12-13T14:54:41.068380+00:00\",\n        \"source_ids\": [\n          \"1767d6eabc4469f32c40\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Walmart cited advertising opportunities in announcing its Vizio deal.\"\n      },\n      \"source_id\": \"prior\"\n    },\n    {\n      \"context_id\": \"K11\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Tracker publisher; not guaranteed revenue.\",\n        \"claim_id\": \"C11\",\n        \"locator\": \"H1 2025\",\n        \"recorded_at\": \"2026-12-13T14:54:41.173980+00:00\",\n        \"source_ids\": [\n          \"406ed419502f467d3028\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"The tracker counted 65,759 sponsored videos.\"\n      },\n      \"source_id\": \"prior\"\n    },\n    {\n      \"context_id\": \"K12\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"No terms verified.\",\n        \"claim_id\": \"C12\",\n        \"locator\": \"Description line one\",\n        \"recorded_at\": \"2026-12-13T14:54:41.281186+00:00\",\n        \"source_ids\": [\n          \"f1f6259415487cefd885\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Half as Interesting promotes earplugs in an airline explainer.\"\n      },\n      \"source_id\": \"prior\"\n    }\n  ],\n  \"instruction\": \"Use carried facts and corrections as the prior state. Research only the current unknowns or explicitly reopened question. A carried claim keeps its recorded evidence limits.\",\n  \"questions\": [\n    {\n      \"question\": \"Which visual devices recur on breakout videos and which apply to the remote?\",\n      \"reason\": \"No prior visual comparison of YouTube thumbnail images\",\n      \"status\": \"unknown\",\n      \"task_id\": \"Q1\"\n    }\n  ],\n  \"sources\": [\n    {\n      \"path\": \"../economics/claims.jsonl\",\n      \"sha256\": \"cbf41446c4d6abef559d5ce2bf6539997aaea2b33c944f47fdfb6c9fae640def\",\n      \"source_id\": \"prior\"\n    }\n  ],\n  \"task_id\": \"Q1\"\n}\n<!-- /research-continuation:v1 -->"
+    }
+  ],
+  "continuation": {
+    "schema_version": 1,
+    "sources": [
+      {
+        "source_id": "prior",
+        "path": "../economics/claims.jsonl",
+        "sha256": "cbf41446c4d6abef559d5ce2bf6539997aaea2b33c944f47fdfb6c9fae640def"
+      }
+    ],
+    "claims": [
+      {
+        "context_id": "K1",
+        "source_id": "prior",
+        "claim_id": "C1",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K2",
+        "source_id": "prior",
+        "claim_id": "C2",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K3",
+        "source_id": "prior",
+        "claim_id": "C3",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K4",
+        "source_id": "prior",
+        "claim_id": "C4",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K5",
+        "source_id": "prior",
+        "claim_id": "C5",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K6",
+        "source_id": "prior",
+        "claim_id": "C6",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K7",
+        "source_id": "prior",
+        "claim_id": "C7",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K8",
+        "source_id": "prior",
+        "claim_id": "C8",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K9",
+        "source_id": "prior",
+        "claim_id": "C9",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K10",
+        "source_id": "prior",
+        "claim_id": "C10",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K11",
+        "source_id": "prior",
+        "claim_id": "C11",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K12",
+        "source_id": "prior",
+        "claim_id": "C12",
+        "disposition": "carry"
+      }
+    ],
+    "questions": [
+      {
+        "task_id": "Q1",
+        "status": "unknown",
+        "reason": "No prior visual comparison of YouTube thumbnail images"
+      }
+    ]
+  }
+}

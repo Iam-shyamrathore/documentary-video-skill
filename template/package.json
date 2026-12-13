@@ -1,0 +1,23 @@
+{
+  "script": "script.txt",
+  "movie": "production/natural/review.mp4",
+  "takes": 0,
+  "chapters": 0,
+  "question": "",
+  "opening": "",
+  "turn": "",
+  "payoff": "",
+  "return_image": "",
+  "alternative_explanation": "",
+  "audience_risk": "",
+  "original_work": "",
+  "sponsor_conflict": "",
+  "beats": [
+    {"sources": [], "visual": "", "change": "", "consequence": ""}
+  ],
+  "variants": [
+    {"angle": "", "title": "", "thumbnail": ""},
+    {"angle": "", "title": "", "thumbnail": ""},
+    {"angle": "", "title": "", "thumbnail": ""}
+  ]
+}

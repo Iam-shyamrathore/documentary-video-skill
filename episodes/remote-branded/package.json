@@ -1,0 +1,35 @@
+{
+  "script":"script.txt","movie":"production/natural/review.mp4","takes":16,"chapters":5,
+  "opening":"Got a TV remote nearby?",
+  "question":"Why pay for an app key?",
+  "turn":"The platform can sell both.",
+  "payoff":"You see a shortcut.",
+  "return_image":"The gold key erases the moment of choice.",
+  "alternative_explanation":"A paid key can also save the viewer time.",
+  "audience_risk":"Do not confuse historical fee, hypothetical scale and quarterly platform profit.",
+  "original_work":"Two fictional app paths plus a hypothetical million-customer transaction.",
+  "sponsor_conflict":"No involved company has editorial input.",
+  "variants":[
+    {"title":"Who Bought the Buttons on Your TV Remote?","angle":"buyer","thumbnail":"A price sticker lifting off one button"},
+    {"title":"Why Streaming Apps Pay to Be on Your Remote","angle":"incentive","thumbnail":"One key short-circuits a crowded screen"},
+    {"title":"The Other Customer for Your TV Remote","angle":"second sale","thumbnail":"Two receipts under a single remote"}
+  ],
+  "beats":[
+    {"sources":["fee","roku"],"visual":"Keypad","change":"Cut from the whole remote to the branded cluster","consequence":"A service can buy the spot"},
+    {"sources":["vizio"],"visual":"Two earnings bars","change":"Platform overtakes hardware","consequence":"The box is only one sale"},
+    {"sources":["roku"],"visual":"Sailboat","change":"Punch in on Home","consequence":"The menu opens"},
+    {"sources":["roku"],"visual":"Menu","change":"Move from app to promoted trailer","consequence":"Another show competes"},
+    {"sources":["roku"],"visual":"Replay","change":"Rewind and take the other route","consequence":"Direct launch"},
+    {"sources":["roku"],"visual":"Two paths","change":"Remove the middle screen","consequence":"Competition is bypassed"},
+    {"sources":["fee"],"visual":"Price tag","change":"Reveal the date and historical unit fee","consequence":"A reported price, not a current tariff"},
+    {"sources":["fee"],"visual":"Illustrative multiplication","change":"Replicate a dollar across the customer grid","consequence":"Scale matters"},
+    {"sources":["roku"],"visual":"Trailer","change":"Expose the promoted slot","consequence":"A second placement is for sale"},
+    {"sources":["roku"],"visual":"Payments","change":"Bring two payments together","consequence":"The same business sells both routes"},
+    {"sources":["roku"],"visual":"Monthly bill","change":"Split subscription receipts across months","consequence":"Recurring income is possible"},
+    {"sources":["vizio"],"visual":"Vizio FY2021 Q3 chart","change":"Compare actual gross profits from zero","consequence":"The platform earned more"},
+    {"sources":["vizio"],"visual":"Component strip","change":"Isolate a key from the group","consequence":"Individual profit remains unknown"},
+    {"sources":["retail"],"visual":"TV aisle","change":"Reveal the buyer and deal value","consequence":"Retail meets advertising"},
+    {"sources":["retail"],"visual":"Living room","change":"Match the store display to a TV at home","consequence":"A second opportunity for an ad"},
+    {"sources":["roku","fee"],"visual":"The shortcut","change":"Fold other choices behind the key","consequence":"The viewer saves time and the service avoids competition"}
+  ]
+}

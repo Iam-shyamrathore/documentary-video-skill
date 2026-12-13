@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "study_id": "documentary-outliers",
+  "as_of": "2026-12-13",
+  "business_outcome": "Choose a script benchmark and title candidates.",
+  "dispatch_context": "LeBron James, YouTube documentary channels and audience demand for human stories.",
+  "request_mode_contract": {
+    "basis": {
+      "kind": "user",
+      "path": "sources/requests/request.txt",
+      "sha256": "e8c21b74c65cb2e416d2fb45b1f82371428c0495c0232ca5c2fe57a7a3229daf",
+      "quote": "Yes, we can do that and make the system more rigid. So even if I use a less capable model, it will hold the quality. Whether it will take more time, it doesn't matter, but it will hold the quality, okay? And I want you to do some digging up and find the best channel in the niche we are going. So you can read and learn from transcript to make better scripts. Because, and also how we can find viral titles and viral topics to build upon. Because this isn't a viral topic and viral title someone wants to learn about. It should be sometimes something a little baity, little hooky. So I want you to do that, okay? So we can finalize this and go on.",
+      "locator": "user turn"
+    },
+    "interpretation": "No provider was specified.",
+    "modes": []
+  },
+  "decision_questions": [
+    {
+      "id": "Q1",
+      "question": "Which scripts and title promises fit this audience and have above-baseline examples?"
+    }
+  ],
+  "lanes": [
+    {
+      "lane_id": "originals",
+      "provider": "direct",
+      "mode": "primary-source",
+      "task_id": "Q1",
+      "prompt": "LeBron James, YouTube documentary channels and audience demand for human stories. Compare public uploads, transcript structures, counterexamples and limitations.\n\n<!-- research-continuation:v1 -->\n{\n  \"claims\": [\n    {\n      \"context_id\": \"K1\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"One reported account; no proof this caused greatness.\",\n        \"claim_id\": \"C1\",\n        \"locator\": \"Walkers household paragraph\",\n        \"recorded_at\": \"2026-12-13T08:21:22.351453+00:00\",\n        \"source_ids\": [\n          \"126ab5f104167366d175\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Walker assigned a player and assistant coaching role and required homework before practice.\"\n      },\n      \"source_id\": \"akron\"\n    },\n    {\n      \"context_id\": \"K2\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Neither exact dates nor totals are resolved.\",\n        \"claim_id\": \"C2\",\n        \"locator\": \"80 days answer; Walker paragraph; opening profile\",\n        \"recorded_at\": \"2026-12-13T08:21:22.403505+00:00\",\n        \"source_ids\": [\n          \"e218f96cdaf434e77528\",\n          \"2a1341446db25add9020\",\n          \"126ab5f104167366d175\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"School absence accounts vary. James says support preceded organized basketball.\"\n      },\n      \"source_id\": \"akron\"\n    },\n    {\n      \"context_id\": \"K3\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Opening only, not outcomes.\",\n        \"claim_id\": \"C3\",\n        \"locator\": \"240 kids answer\",\n        \"recorded_at\": \"2026-12-13T08:21:22.455334+00:00\",\n        \"source_ids\": [\n          \"e218f96cdaf434e77528\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"James described 240 students split between third and fourth grades.\"\n      },\n      \"source_id\": \"akron\"\n    },\n    {\n      \"context_id\": \"K4\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"No childhood causal inference.\",\n        \"claim_id\": \"C4\",\n        \"locator\": \"Miami paragraph; 3-1 passage\",\n        \"recorded_at\": \"2026-12-13T08:21:22.508472+00:00\",\n        \"source_ids\": [\n          \"9857086613ed1df0d7f8\",\n          \"0634b9344fe0162c88c4\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"James defended leaving; Cleveland later overcame a 3-1 Finals deficit.\"\n      },\n      \"source_id\": \"akron\"\n    },\n    {\n      \"context_id\": \"K5\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Practitioner advice.\",\n        \"claim_id\": \"C5\",\n        \"locator\": \"why you would cut\",\n        \"recorded_at\": \"2026-12-13T08:21:22.560872+00:00\",\n        \"source_ids\": [\n          \"cd8b1b3be52aef637c47\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Editors emphasize why a cut occurs.\"\n      },\n      \"source_id\": \"akron\"\n    },\n    {\n      \"context_id\": \"K6\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Interface guidance, not a film retention experiment.\",\n        \"claim_id\": \"C6\",\n        \"locator\": \"Attention hijacking\",\n        \"recorded_at\": \"2026-12-13T08:21:22.613335+00:00\",\n        \"source_ids\": [\n          \"26751a3ab0722d66cca2\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Competing motions can divide attention.\"\n      },\n      \"source_id\": \"akron\"\n    },\n    {\n      \"context_id\": \"K7\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Not a guaranteed retention threshold.\",\n        \"claim_id\": \"C7\",\n        \"locator\": \"Intro\",\n        \"recorded_at\": \"2026-12-13T08:21:22.666190+00:00\",\n        \"source_ids\": [\n          \"b01e53bb07ccf20f29ab\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Intro metric measures viewers still watching after 30 seconds.\"\n      },\n      \"source_id\": \"akron\"\n    },\n    {\n      \"context_id\": \"K8\",\n      \"disposition\": \"carry\",\n      \"original\": {\n        \"boundary\": \"Single example, not rights clearance.\",\n        \"claim_id\": \"C8\",\n        \"locator\": \"01:59-02:05\",\n        \"recorded_at\": \"2026-12-13T08:21:22.719276+00:00\",\n        \"source_ids\": [\n          \"3ec3210afd1300912ab0\"\n        ],\n        \"status\": \"supported\",\n        \"text\": \"Page to headline to column highlight.\"\n      },\n      \"source_id\": \"akron\"\n    }\n  ],\n  \"instruction\": \"Use carried facts and corrections as the prior state. Research only the current unknowns or explicitly reopened question. A carried claim keeps its recorded evidence limits.\",\n  \"questions\": [\n    {\n      \"question\": \"Which scripts and title promises fit this audience and have above-baseline examples?\",\n      \"reason\": \"The pilot measured no comparable channel demand or script patterns.\",\n      \"status\": \"unknown\",\n      \"task_id\": \"Q1\"\n    }\n  ],\n  \"sources\": [\n    {\n      \"path\": \"../../../episodes/lebron-james/research/claims.jsonl\",\n      \"sha256\": \"1dbc18c8ea9b0655ca87316340c65479423c533b98084c03c293091db5a8b0c3\",\n      \"source_id\": \"akron\"\n    }\n  ],\n  \"task_id\": \"Q1\"\n}\n<!-- /research-continuation:v1 -->"
+    }
+  ],
+  "continuation": {
+    "schema_version": 1,
+    "sources": [
+      {
+        "source_id": "akron",
+        "path": "../../../episodes/lebron-james/research/claims.jsonl",
+        "sha256": "1dbc18c8ea9b0655ca87316340c65479423c533b98084c03c293091db5a8b0c3"
+      }
+    ],
+    "claims": [
+      {
+        "context_id": "K1",
+        "source_id": "akron",
+        "claim_id": "C1",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K2",
+        "source_id": "akron",
+        "claim_id": "C2",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K3",
+        "source_id": "akron",
+        "claim_id": "C3",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K4",
+        "source_id": "akron",
+        "claim_id": "C4",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K5",
+        "source_id": "akron",
+        "claim_id": "C5",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K6",
+        "source_id": "akron",
+        "claim_id": "C6",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K7",
+        "source_id": "akron",
+        "claim_id": "C7",
+        "disposition": "carry"
+      },
+      {
+        "context_id": "K8",
+        "source_id": "akron",
+        "claim_id": "C8",
+        "disposition": "carry"
+      }
+    ],
+    "questions": [
+      {
+        "task_id": "Q1",
+        "status": "unknown",
+        "reason": "The pilot measured no comparable channel demand or script patterns."
+      }
+    ]
+  }
+}

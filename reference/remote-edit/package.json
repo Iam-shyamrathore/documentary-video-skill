@@ -1,0 +1,38 @@
+{
+  "script":"script.txt",
+  "movie":"production/natural/review.mp4",
+  "takes":16,
+  "chapters":4,
+  "question":"Why buy a dedicated key for an app already on the TV?",
+  "opening":"You can buy a Roku remote",
+  "turn":"first it has to get the remote into your hand",
+  "payoff":"We saved a few seconds",
+  "return_image":"Replay the same abandoned movie; remove the home screen from the second path.",
+  "alternative_explanation":"Shortcuts can be genuinely convenient. Segment losses also reflect freight and manufacturing.",
+  "audience_risk":"An investor lecture halfway through could lose the viewer. Keep the remote beside the two ledgers.",
+  "original_work":"Create two synchronized choice paths with original interface illustrations, then reconcile the FY2025 device loss from the underlying figures.",
+  "sponsor_conflict":"No sponsor assumed. Decline paid involvement by the companies or competing platforms in this investigation.",
+  "variants":[
+    {"angle":"buyer","title":"Who Bought the Buttons on Your TV Remote?","thumbnail":"Macro of one key with a tiny SOLD tag, no price."},
+    {"angle":"business","title":"Why Roku Sells Space on Your Remote","thumbnail":"One key lifts from a row, exposing two ledgers."},
+    {"angle":"choice","title":"The Screen Your TV Remote Lets You Skip","thumbnail":"One shortcut bypasses a grid of alternatives."}
+  ],
+  "beats":[
+    {"sources":["roku"],"visual":"Remote macro","change":"A single key lifts free of its recess.","consequence":"There are two buyers."},
+    {"sources":["roku"],"visual":"Split keypad","change":"Separate Home from the branded row.","consequence":"Why pay twice for access?"},
+    {"sources":["roku"],"visual":"Illustrated app switch","change":"Draw two paths to the same destination.","consequence":"The long path has an extra stop."},
+    {"sources":["roku"],"visual":"Paused menu","change":"Hold the cursor between two tiles as alternatives appear.","consequence":"There is time to change your mind."},
+    {"sources":["roku"],"visual":"Original menu mock-up","change":"A paid placement enters the home screen.","consequence":"Another service can compete here."},
+    {"sources":["roku"],"visual":"Filing, printed page 3","change":"Isolate the statement of intent without inventing a conversion rate.","consequence":"The goal and the outcome differ."},
+    {"sources":["roku"],"visual":"Two payment paths","change":"Both paths converge on the same remote.","consequence":"Distribution comes first."},
+    {"sources":["roku"],"visual":"FY2025 device ledger","change":"Subtract cost from revenue on a common scale.","consequence":"The gross loss appears."},
+    {"sources":["roku"],"visual":"Cartons at a loading bay","change":"Separate the device mix from a single box.","consequence":"Costs and prices vary."},
+    {"sources":["roku"],"visual":"Second ledger","change":"Rescale both bars and expose platform categories.","consequence":"The platform has different economics."},
+    {"sources":["roku"],"visual":"Annual report table","change":"Show exactly where the disclosure stops.","consequence":"No per-button value can be inferred."},
+    {"sources":["vizio"],"visual":"Second remote, Q3 2021","change":"Compare two same-quarter Vizio gross profit bars.","consequence":"A second company uses the model."},
+    {"sources":["retail"],"visual":"Store TV wall","change":"Move from a dated announcement to SmartCast.","consequence":"A retailer sees an advertising opportunity."},
+    {"sources":["retail","vizio"],"visual":"Illustrative living room","change":"Match the store screen to a screen at home.","consequence":"The commercial relationship outlasts checkout."},
+    {"sources":["roku"],"visual":"Replay the first switch","change":"Bypass the alternatives shown earlier.","consequence":"Convenience is a real benefit."},
+    {"sources":["roku"],"visual":"Return to isolated key","change":"Settle the key back into the remote while the other choices fade.","consequence":"The saved moment is what both parties value."}
+  ]
+}

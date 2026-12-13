@@ -1,0 +1,79 @@
+{
+  "catalog": "../../../studies.jsonl",
+  "catalog_sha256": "46c1f4171012d496248c1c01df39aaa25c320c5d83a55870032e6c28dd52e86b",
+  "searched_at": "2026-12-13T14:36:16.204844+00:00",
+  "query": "LeBron James",
+  "matches": [
+    {
+      "study_id": "akron-story-edit",
+      "path": "episodes/lebron-james/research",
+      "coverage": "recorded-only",
+      "artifact_report_integrity": "not-checked",
+      "current_gaps": [],
+      "as_of": "2026-12-13",
+      "business_outcome": "Choose a sourced first minute before production.",
+      "recorded_lane_coverage": {
+        "coverage": "finalized",
+        "request_mode_coverage": {
+          "status": "recorded-inventory-matched",
+          "requests": [],
+          "semantic_completeness": "requires-original-request-review"
+        },
+        "deferred_lanes": []
+      },
+      "query_match": "matched",
+      "source_matches": [
+        {
+          "source_id": "e218f96cdaf434e77528",
+          "title": "ESPN Nichols interview",
+          "url": "https://www.espn.com.sg/nba/story/_/id/24194051/lebron-james-discusses-opening-public-school-akron-move-los-angeles-lakers-nba",
+          "status": "approved"
+        },
+        {
+          "source_id": "2a1341446db25add9020",
+          "title": "LA Times Akron",
+          "url": "https://www.latimes.com/sports/lakers/la-sp-lebron-james-akron-20180812-story.html",
+          "status": "approved"
+        },
+        {
+          "source_id": "9857086613ed1df0d7f8",
+          "title": "SI James essay",
+          "url": "https://www.si.com/nba/2014/07/11/lebron-james-cleveland-cavaliers",
+          "status": "approved"
+        },
+        {
+          "source_id": "0634b9344fe0162c88c4",
+          "title": "SI championship",
+          "url": "https://www.si.com/nba/2016/06/20/lebron-james-nba-championship-dreams-cleveland-cavaliers-finals",
+          "status": "approved"
+        },
+        {
+          "source_id": "126ab5f104167366d175",
+          "title": "ESPN Lost stories of LeBron",
+          "url": "https://www.espn.com/nba/story/_/id/9825052/how-lebron-james-life-changed-fourth-grade-espn-magazine",
+          "status": "approved"
+        }
+      ],
+      "claim_matches": [
+        {
+          "claim_id": "C2",
+          "text": "School absence accounts vary. James says support preceded organized basketball.",
+          "status": "supported"
+        },
+        {
+          "claim_id": "C3",
+          "text": "James described 240 students split between third and fourth grades.",
+          "status": "supported"
+        },
+        {
+          "claim_id": "C4",
+          "text": "James defended leaving; Cleveland later overcame a 3-1 Finals deficit.",
+          "status": "supported"
+        }
+      ],
+      "match_truncated": false,
+      "decision": "adapt",
+      "reason": "Keep the verified coach detail as a hook, test demand separately."
+    }
+  ]
+}
