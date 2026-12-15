@@ -1,26 +1,33 @@
-# History Studio
+# Documentary Video Skill — Claude Code & Codex Video Studio
 
-An open-source, end-to-end documentary and explainer video framework built for agentic AI workflows.
+An open-source agent skill (`SKILL.md`) and modular Python filmmaking toolkit that lets **Claude Code**, **OpenAI Codex**, **Antigravity**, or any coding agent research, script, animate, voice, verify, and ship **documentary-style videos** end-to-end.
 
-## What's Inside
+## Install as an Agent Skill
 
-- `AGENTS.md` & `QUALITY.md` — concise production standards and workflow instructions for any coding/creative AI agent.
-- `template/` — minimal starter kit (`topic.json`, `package.json`, `script.txt`, `brief.md`, `assets.json`, `commission.json`, `upload.json`).
-- `tools/` — modular Python toolkit covering every stage of filmmaking:
-  - **2D Motion & Compositing (`studio.py`):** Textured canvases, easing curves, offline macOS scratch timing (`say_scratch`), sentence-aligned SRT generation (`build_srt`), and H.264 + AAC + ALAC + `mov_text` export (`encode_mp4`).
-  - **Maps & Elevation Relief (`maps.py`):** Web Mercator projections, Terrarium RGB DEM hillshading, dark-teal relief grading, animated parabolic route curves, and pulsing locator pins.
-  - **3D Blender Pipeline (`blender_stage.py`):** Headless Blender 4.x/5.x EEVEE Next raytracing & Cycles Metal GPU setup (`AgX`), camera targeting, alternating NLA action sequencing, and resume-safe frame rendering.
-  - **Flow & MCP Visual Generation (`flow.py`):** Structured center-75% shot spec builder with credit caps and SHA-256 asset tracking for Flow / Veo / Imagen / image-gen MCP servers.
-  - **Archival Sourcing & Photo Documentary (`commons_tool.py`, `b2n_render.py`):** Rate-limited Wikimedia Commons search/downloads plus Ken Burns & B&W-to-color documentary renderer.
-  - **Voiceover (`voice.py`):** Deepgram TTS wrapper with `.request` / `.verified` duplicate-billing guards.
-  - **QA & Delivery (`gate.py`, `hold_audit.py`, `deliver.py`):** Stage checks (`topic`, `package`, `production`, `preview`, `review`), `freezedetect` hold scanner, `ebur128` true-peak loudness enforcement (`<= -1.0 dBFS`), black-frame check, exact caption word parity, and verified release packaging.
-- `fonts/` — bundled open-source typography (`Barlow`, `Montserrat`, `Cinzel`, `CormorantGaramond`).
+```sh
+npx skills add Iam-shyamrathore/documentary-video-skill
+```
+
+Or clone and link into your agent's skills folder (`~/.claude/skills/documentary-video-skill`, `~/.codex/skills/documentary-video-skill`, or `~/.agents/skills/documentary-video-skill`).
+
+## Capabilities Included
+
+| Module | Documentary Capability |
+| --- | --- |
+| `tools/studio.py` | 30 fps textured ink/paper canvases, typography (`Barlow`, `Montserrat`, `Cinzel`, `CormorantGaramond`), easing curves, free macOS `say_scratch` offline timing, sentence-aligned `English.srt` (`build_srt`), and H.264 + AAC + ALAC + `mov_text` export (`encode_mp4`). |
+| `tools/maps.py` | Web Mercator projection (`merc`), Terrarium RGB terrain elevation (`terrarium_elevation`), directional `hillshade`, dark-teal map grading, animated parabolic route curves (`route_arc`), pulsing pins (`draw_pin`), and tile caching. |
+| `tools/blender_stage.py` | Headless Blender 4.x/5.x `EEVEE` raytracing & `CYCLES` Metal GPU + `AgX` configuration, camera targeting, alternating-track NLA action crossfading (`ensure_nla_sequence`), emission drivers, and resume-safe PNG rendering. |
+| `tools/flow.py` | Structured center-75% shot spec builder with explicit credit caps and SHA-256 asset registration for Flow, Veo, Imagen, or image-gen MCP tools. |
+| `tools/commons_tool.py` & `tools/b2n_render.py` | Rate-limited Wikimedia Commons archival search/download plus Ken Burns & B&W-to-color documentary renderer. |
+| `tools/voice.py` | Deepgram TTS wrapper with `.request` / `.verified` receipts to prevent duplicate charges. |
+| `tools/gate.py` & `tools/hold_audit.py` | Fail-closed quality gates (`topic -> package -> production -> preview -> review`), FFmpeg `freezedetect` hold scanner, `ebur128` true-peak check (`<= -1.0 dBFS`), black-frame check, and word-for-word caption parity. |
+| `tools/deliver.py` | Clean final bundle exporter (`Video.mp4`, `English.srt`, `Script.txt`, `Credits.md`, `sha256.txt`). |
 
 ## Requirements
 
 - Python `>= 3.12` + [`uv`](https://docs.astral.sh/uv/)
 - `ffmpeg` & `ffprobe`
-- Optional: **Blender** (`>= 4.2` / `5.x`) for 3D sequences, **Deepgram API key** (`DEEPGRAM_API_KEY` in `.env`) for final voice synthesis, and **Flow / Image-Gen MCP** for AI reconstructions.
+- Optional: **Blender** (`>= 4.2` / `5.x`) for 3D renders, **Deepgram API key** (`DEEPGRAM_API_KEY` in `.env`) for final TTS voiceover, and **Flow / Image-Gen MCP** for AI reconstructions.
 
 ## Quick Start
 
@@ -29,4 +36,4 @@ uv sync --locked
 uv run pytest -v tools
 ```
 
-Copy `template/` to `episodes/<slug>/`, follow `AGENTS.md`, build your preview offline first with `tools/studio.py`, then validate with `tools/gate.py` before rendering final masters and running `tools/deliver.py`.
+Copy `template/` to `episodes/<slug>/` and follow [`SKILL.md`](SKILL.md) / [`AGENTS.md`](AGENTS.md) to produce your first documentary episode.

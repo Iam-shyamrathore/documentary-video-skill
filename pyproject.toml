@@ -1,6 +1,7 @@
 [project]
-name = "history-studio"
+name = "documentary-video-skill"
 version = "0.1.0"
+description = "Open-source documentary-style video skill and end-to-end production toolkit for Claude Code, Codex, and Antigravity."
 requires-python = ">=3.12"
 dependencies = [
     "numpy>=2.5.5",
