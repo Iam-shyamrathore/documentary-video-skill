@@ -1,4 +1,0 @@
-- D: https://www.theverge.com/circuitbreaker/2020/4/24/21232655/netflix-button-tv-remotes-advertisement-marketing-streaming / Paragraph beginning There are TVs, citing Bloomberg's December 2019 story. Secondary account; original subscriber-only.
-- A: https://image.roku.com/bWFya2V0aW5n/Roku-2025-Form10-K.pdf / Printed p. 3 Platform Revenue; Items 1A and 7, Net Revenue and Cost of Revenue and Gross Profit (Loss), FY2025 column in thousands, Devices commentary
-- B: https://www.theverge.com/2021/11/10/22773073/vizio-acr-advertising-inscape-data-privacy-q3-2021 / Platform Plus description, Q3 2021 gross profit and remote deals
-- C: https://corporate.walmart.com/news/2024/02/20/walmart-agrees-to-acquire-vizio-holding-corp-to-facilitate-accelerated-growth-of-walmart-connect-through-vizio-s-smartcast-operating-system / February 20 2024, opening paragraphs

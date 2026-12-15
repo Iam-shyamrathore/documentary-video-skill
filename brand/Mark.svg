@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000"><g transform="rotate(-27 500 500)">
-<path d="M168 285 Q168 240 213 240 H624 Q648 240 668 260 L864 456 Q908 500 864 544 L668 740 Q648 760 624 760 H213 Q168 760 168 715 Z" fill="#ffce24"/>
-<circle cx="757" cy="500" r="46" fill="#061c43"/>
-<path d="M218 500 Q435 182 652 500 Q435 818 218 500" fill="#061c43"/>
-<circle cx="435" cy="500" r="108" fill="#f8fbff"/>
-<circle cx="450" cy="497" r="68" fill="#061c43"/>
-<circle cx="489" cy="472" r="21" fill="#f8fbff"/></g></svg>

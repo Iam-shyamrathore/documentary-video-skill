@@ -1,8 +1,0 @@
-{
-  "package_sha256":"2f2d092cd182c6e8373ccb61a26f10373121feae1253a76d59922420dbec445f",
-  "model":"flux-jordan-en",
-  "max_characters":2394,
-  "decision":"approved",
-  "reviewer":"Producer (user in this session)",
-  "evidence":"production/voice-scope.md"
-}

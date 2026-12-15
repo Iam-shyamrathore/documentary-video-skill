@@ -1,2 +1,1 @@
-Read AGENTS.md and follow its workflow, including the ongoing QUALITY.md review
-and handoff requirements. Keep those files as the single source of project rules.
+Read `AGENTS.md`, `README.md`, and `QUALITY.md` first. Inspect `episodes/lebron-james/` as the visual bar before building new episodes from `template/`.

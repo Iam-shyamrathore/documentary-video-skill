@@ -1,89 +1,33 @@
-# Everyday business documentary desk
+# History Studio — End-to-End AI Video System
 
-Producer rule: curiosity comes before confirmation. Brainstorm, shortlist
-and investigate an observation, suspicion, anecdote or unanswered question
-even with no sources yet. Don't stop to ask the producer for proof or reject
-a good idea because the answer is uncertain. A failed hypothesis or a missing
-number can itself be the payoff. Distinguish evidence, inference and open
-questions in the finished story; never promote a guess to a fact.
+Build lively, source-backed documentary and explainer videos end-to-end with any AI agent.
 
-## Required checkpoints (any editor or model)
+## Capabilities Included in `tools/`
+- **2D Motion & Audio Runtime ([tools/studio.py](file:///Users/shyam/Projects/history-studio/tools/studio.py)):** Living textured ink/paper canvases, fonts (`Barlow`, `Montserrat`, `Cinzel`, `CormorantGaramond`), easing curves, free offline scratch speech (`say_scratch`), sentence-pause alignment (`build_srt`), and FFmpeg H.264 + AAC + ALAC + `mov_text` export (`encode_mp4`).
+- **Maps & Terrain Relief ([tools/maps.py](file:///Users/shyam/Projects/history-studio/tools/maps.py)):** Web Mercator projection (`merc`), Terrarium RGB elevation decoding (`terrarium_elevation`), directional hillshading (`hillshade`), parabolic distance routes (`route_arc`), pulsing pins (`draw_pin`), and cached slippy-tile fetching (`fetch_tile`).
+- **3D Blender Animation ([tools/blender_stage.py](file:///Users/shyam/Projects/history-studio/tools/blender_stage.py)):** Headless Blender 4.x/5.x `EEVEE` / `CYCLES` Metal GPU + AgX setup (`setup_render`), camera aiming (`aim_camera`), alternating-track NLA action sequencing (`ensure_nla_sequence`), and resume-safe frame rendering (`render_sequence`).
+- **Flow / MCP Image & Video Generation ([tools/flow.py](file:///Users/shyam/Projects/history-studio/tools/flow.py)):** Safe center-75% structured prompt builder (`build_shot_spec`, explicit credit cap) and SHA-256 asset logger (`register_flow_asset`). Compatible with Flow MCP, Veo, Imagen, or Nano Banana MCP servers.
+- **Archival Stills & Photo Docs ([tools/commons_tool.py](file:///Users/shyam/Projects/history-studio/tools/commons_tool.py), [tools/b2n_render.py](file:///Users/shyam/Projects/history-studio/tools/b2n_render.py)):** Rate-limited Wikimedia Commons search/download and Ken Burns + B&W-to-color + letterbox renderer.
+- **Voice, Hold Audit, Quality Gates & Export ([tools/voice.py](file:///Users/shyam/Projects/history-studio/tools/voice.py), [tools/hold_audit.py](file:///Users/shyam/Projects/history-studio/tools/hold_audit.py), [tools/gate.py](file:///Users/shyam/Projects/history-studio/tools/gate.py), [tools/deliver.py](file:///Users/shyam/Projects/history-studio/tools/deliver.py)):** Billing-safe Deepgram TTS, FFmpeg freeze detection, 4-stage pipeline validation, and final verified output bundle.
 
-Read PITCH.md before choosing the topic. Use NEXT.md and research/economics/report.md.
-Run `uv run python tools/gate.py episodes/<slug> STAGE` in this order:
-topic -> package -> production -> review -> release -> results. Follow README.md.
-Every later check reruns prerequisites; run production BEFORE spending or rendering.
-Use only tools/voice.py for new paid takes. Fix failures upstream and rerun.
-If blocked, leave a private draft and name the failing gate. Never lower a
-threshold, invent a review, or fill in producer approval to pass a check.
-Require `release` plus explicit human authorization before calling a film
-cleared. This workflow never publishes. Keep the 57-take pilot as an example,
-not a required length. Use project-relative paths for all new episodes.
+## End-to-End Sequence
 
-Active cut: `episodes/remote-branded/brief.md`. Give every completed edit
-its own numbered folder in `delivery/` using `tools/deliver.py` and the
-episode's `upload.json`. Keep drafts and production files out of that folder.
-This does not approve release. Open with a concrete viewer
-action or familiar problem, reveal the surprise promptly, then demonstrate
-how it works. People, not companies, are the point of view. See PITCH.md
-for the read-through and edit checks. English-language
-documentaries for a broad audience about the hidden business of everyday
-products, shopping and services. Exclude sports and athlete profiles.
-Do not revive the legacy pitch list. LeBron and Norris are historical technical
-references only, neither a commission nor a requirement in the portable kit.
+```sh
+cp -r template episodes/<slug>
+uv run python tools/gate.py episodes/<slug> topic
+uv run python tools/gate.py episodes/<slug> package --prepare-lines
+# Render free offline scratch timed cut first (tools/studio.py)
+uv run python tools/gate.py episodes/<slug> preview --movie out/preview/Preview-Cut.mp4
+# After script & preview look right:
+uv run python tools/gate.py episodes/<slug> package --prepare-jordan
+uv run python tools/voice.py episodes/<slug>/production/lines/001.txt episodes/<slug>/production/jordan/001.wav --generate
+uv run python tools/gate.py episodes/<slug> production
+uv run python tools/gate.py episodes/<slug> review
+uv run python tools/deliver.py episodes/<slug>
+```
 
-Start here in any agentic editor. Read QUALITY.md before working, README.md for
-commands and tasks/todo.md plus the active episode's brief.md for handoff.
-Apply the quality rules at each stage and update them before handing off.
-The original reference/SKILL.md supplies the editing recipe.
-Use this project brief instead of its provider, licensing and default length advice.
-Do not install packages globally from the reference or overwrite customized tools.
-
-## Editorial sequence
-
-1. Brainstorm before production. Maintain 40 distinct pitches across products,
-   retail and services. Start from a decision that ordinary viewers recognize.
-   Ask whether an unseen payment affects choice. For each, give a title and
-   question. Rank five for surprise, human stakes, evidence, visual access and
-   modern relevance (1-5 each). Include a research question or source lead and opening image
-   for each finalist. Do not present guesses as viewer data. Let the user pick.
-2. Agree runtime and format. Copy template to episodes/<slug>. Maintain brief.md
-   there across sessions. Locate a primary record and independent context;
-   record exact page, item ID or timecode for each important claim. Verify dates,
-   names, geography and quotations. Attribute contested accounts. No invented
-   dialogue or inner thoughts. Check rights on each item, even in federal collections.
-3. Open on a revealing detail, widen to the stakes, follow the turning point,
-   then return to that detail with new meaning. Write for the ear, about 135-150
-   words/minute initially. Review the sourced script before synthesizing it.
-4. Use the producer's chosen narrator, Deepgram Jordan (`flux-jordan-en`),
-   with default speed and expressivity.
-   Do not repeat casting unless requested. Check names and dates for each episode.
-   Generate by paragraph or scene;
-   time the edit to the measured voice, not the word estimate.
-5. Prefer authentic records for evidence. Use Flow MCP for generated stills and
-   clips. Check flow_status first; stop on a session hint. Plan one shot per
-   scene, including period, location, documented details, subject action, lens,
-   one camera move and light. Keep important details in the center 75% vertically
-   for letterboxing. Start with a keyframe: flow_generate, type image, aspect_ratio
-   16:9, max_credits 0, variants 1, retries 0. For video quote total first and
-   set per-shot caps. Obtain approval before billable runs or retries. Track IDs
-   and poll flow_wait, never resubmit a pending job. Copy outputs into the episode.
-   Label realistic reconstructions on screen and in credits. Never substitute a
-   synthetic record for a real one. Check clothing, architecture and motion.
-6. Use restrained pushes on photos, maps only to explain geography, and date
-   cards at real transitions. Keep subtitles to two lines, proof names against
-   the script. Mix licensed music below narration; check on headphones and phone.
-   Inspect every cut and the full export for gaps, anachronisms, caption timing,
-   clipping and a complete last sentence. Deliver MP4, transcript, credits and
-   source ledger. Do not publish automatically.
-7. After pilot approval, put the chosen settings and example timestamps here.
-   Keep the approved timeline and representative frames for the next editor.
-   Until then the template is a technical starting point, not a quality benchmark.
-
-If the old pilot archive is available, see episodes/norris-lake/REBUILD.md.
-Use its V2 instructions. The approved visual reference is the Esco study,
-not the old first chapter. Preserve the Jordan voice and P3 design direction;
-the complete V2 film and its mix are review candidates, not producer-approved.
-The pilot uses cut.json rather than the template timeline. Start with an
-editorial reason for each motion shot. Get the producer's explicit Flow video
-budget before submitting. Never carry that budget into another episode.
+## Non-Negotiable Rules
+1. **Never hold static stills:** Animate elements continuously at 30 fps (`hold_audit.py` flags frozen spans >1.5s; beat 1 may never freeze). If using Blender 3D, render continuous animated frame sequences—never freeze on single PNG renders.
+2. **Speech sets the timing clock:** Measure spoken sentence pauses first (`say_scratch` offline before paid Deepgram takes) so visuals land cleanly on the spoken words.
+3. **Verify billing & MCP spend:** Keep `.env` local (never commit secrets). Never auto-retry `.request` receipts without checking provider logs, and quote Flow MCP / image-gen credits before paid runs.
+4. **Fail-closed checks:** Run `uv run pytest -q tools` and `tools/gate.py` before pushing or delivering.

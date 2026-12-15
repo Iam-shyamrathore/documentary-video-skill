@@ -3,16 +3,13 @@ __pycache__/
 .pytest_cache/
 .env*
 .DS_Store
-episodes/*/work/
-episodes/*/out/
 node_modules/
 *.pem
 *.key
 .npmrc
-# Local historical pilots, not part of the portable studio.
-/episodes/check/
-/episodes/lebron-james/
-/episodes/norris-lake/
-# Large masters travel as private GitHub release assets.
-/episodes/remote-branded/production/natural/review.mp4
-/delivery/Episode 001 - TV Remote Buttons/Video.mp4
+*.mp4
+*.mov
+*.wav
+*.aiff
+episodes/*
+!episodes/.gitkeep

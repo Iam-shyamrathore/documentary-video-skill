@@ -1,8 +1,3 @@
-[
-  {
-    "shot": [1, "opening", 0, 0],
-    "assets": [
-      {"kind": "illustration", "file": "", "sha256": "", "origin": "", "disclosure": "", "rights": "pending", "proof": ""}
-    ]
-  }
-]
+{
+  "assets": []
+}

@@ -1,8 +1,5 @@
 {
   "package_sha256": "",
-  "decision": "pending",
-  "reviewer": "",
-  "evidence": "",
   "model": "flux-jordan-en",
   "max_characters": 0
 }

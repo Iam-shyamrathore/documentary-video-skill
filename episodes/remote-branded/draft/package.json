@@ -1,8 +1,0 @@
-{
-  "dependencies": {
-    "@napi-rs/canvas": "^0.1.80",
-    "kokoro-js": "^1.2.1",
-    "playwright-core": "^1.56.1",
-    "three": "^0.171.0"
-  }
-}

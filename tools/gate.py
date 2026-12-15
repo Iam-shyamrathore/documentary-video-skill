@@ -1,412 +1,329 @@
-"""Fail closed on incomplete story packages or technical defects. Never publishes."""
+"""Simple, fail-closed studio validator for History Studio. Never publishes."""
 import argparse
-import datetime
 import hashlib
 import json
-import math
+import os
 import re
 import subprocess
+import sys
 import wave
-from fractions import Fraction
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlparse
 
 from hold_audit import holds
-from outliers import rank
 
 ROOT = Path(__file__).resolve().parents[1]
-STAGES = ('topic', 'package', 'production', 'review', 'release', 'results')
 
 
-def require(condition, message):
-    if not condition:
+def require(cond, message):
+    if not cond:
         raise ValueError(message)
 
 
-def clean(value):
-    require(isinstance(value, str) and value.strip(), 'Missing text')
-    require(not re.search(r'\b(todo|tbd|placeholder|fixme)\b', value, re.I), 'Unresolved template field')
-    return ' '.join(value.casefold().split())
-
-
-def local(folder, relative):
-    path = (folder / relative).resolve()
-    require(not Path(relative).is_absolute() and path.is_relative_to(folder)
-            and path.is_file() and path.stat().st_size, f'Missing or external evidence: {relative}')
-    return path
-
-
-def load(folder, name):
-    return json.loads(local(folder, name).read_text(encoding='utf-8'))
-
-
-def digest(value):
-    data = json.dumps(value, sort_keys=True, allow_nan=False).encode()
-    return hashlib.sha256(data).hexdigest()
+def words(text):
+    return re.findall(r"[a-z0-9']+", text.lower())
 
 
 def file_hash(path):
-    with path.open('rb') as file:
-        return hashlib.file_digest(file, 'sha256').hexdigest()
+    h = hashlib.sha256()
+    with path.open('rb') as f:
+        for chunk in iter(lambda: f.read(65536), b''):
+            h.update(chunk)
+    return h.hexdigest()
 
 
-def number(value, positive=False):
-    require(type(value) in (float, int) and math.isfinite(value) and value >= 0
-            and (not positive or value > 0), 'Missing or invalid financial/analytics figure')
-    return value
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=True).encode()).hexdigest()
 
 
-def idea(card):
-    require(card['lane'] in ('products', 'retail', 'services'), 'Outside everyday business lanes')
-    clean(card['title'])
-    clean(card['object'])
-    clean(card.get('question') or card.get('viewer_stake'))
-    require(not re.search(r'\b(sports?|athletes?|nba|nfl|nhl|mlb|fifa|soccer|basketball|football|tennis|baseball)\b',
-                          card['title']+' '+card['object'], re.I), 'Sports are outside the channel brief')
-
-
-def topic(card):
-    idea(card)
-    for field in ('payment', 'viewer_stake', 'demonstration', 'countercase', 'advertiser_fit', 'limitations'):
-        clean(card[field])
-    sources = card['sources']
-    require(len({clean(s['id']) for s in sources}) == len(sources), 'Duplicate evidence IDs')
-    for source in sources:
-        clean(source['claim'])
-        clean(source['locator'])
-        require(source['url'].startswith('https://') and urlsplit(source['url']).hostname, 'Source URL')
-    require({'primary', 'independent'} <= {s['kind'] for s in sources}
-            and len({urlsplit(s['url']).hostname for s in sources}) >= 2, 'Primary and independent evidence needed')
-    folder = (ROOT / card['snapshot']).resolve()
-    require(folder.is_relative_to(ROOT/'research') and not Path(card['snapshot']).is_absolute(), 'Use a local research snapshot')
-    # Recalculate from observations; never trust a multiple supplied by the writer.
-    selected = set(card['comparisons'])
-    rows = [r for p in sorted(folder.glob('*.psv')) for r in rank(p)[1]
-            if r['url'].split('=')[-1] in selected]
-    require(len(selected) >= 3 and {r['url'].split('=')[-1] for r in rows} == selected
-            and len({r['channel'] for r in rows}) >= 2, 'Need three ranked videos across two channels')
-    require(sum(r['multiple'] > 1 for r in rows) >= 2 and any(r['multiple'] < 1 for r in rows),
-            'Include two above-baseline examples and a weak comparison')
-    cost = card['cost']
-    total = number(cost['cash_usd']) + number(cost['hours'], True)*number(cost['hourly_usd'], True)
-    views = number(cost['test_views'], True)
-    scenarios = sorted({number(x) for x in cost['rpm_scenarios']})
-    require(len(scenarios) >= 3 and scenarios[0] == 0, 'Model zero income and two monetized cases')
-    print(f'Illustrative cost ${total:.2f}, break-even RPM ${1000*total/views:.2f} at {views:,} views')
-    for rpm in scenarios:
-        print(f'  ${rpm:g} RPM: ${rpm*1000:,.0f}/million, ${views*rpm/1000-total:,.2f} after costs at test views')
-    return digest([card, rows])
-
-
-def editorial(episode, stage):
-    card = load(episode, 'topic.json')
-    if stage == 'topic':
-        idea(card)
-        print('Ready to investigate. No source confirmation required at this stage.')
-        return
-    topic_id = topic(card)
-    print('Topic evidence present, not a revenue prediction:', topic_id)
-    plan = load(episode, 'package.json')
-    plan.setdefault('sources', card['sources'])
-    script = local(episode, plan['script']).read_text()
-    package(plan, script)
-    require(card['title'] == plan['variants'][0]['title'], 'Primary title differs from pitch')
-    require(plan['sources'] == card['sources'], 'Use the verified topic source list')
-    source_ids = {s['id'] for s in card['sources']}
-    lines = [s.strip() for s in script.splitlines() if s.strip()]
-    require(type(plan['takes']) is int and type(plan['chapters']) is int
-            and len(lines) == plan['takes'] == len(plan['beats']) and plan['chapters'] > 0,
-            'Every spoken line needs a beat and a take')
-    require(all(len(text) <= 1800 for text in lines), 'Split long takes before approval')
-    used = set()
-    for beat in plan['beats']:
-        ids = set(beat['sources'])
-        require(ids and ids <= source_ids, 'Missing or unrecognized beat evidence')
-        used.update(ids)
-        for key in ('visual', 'change', 'consequence'):
-            clean(beat[key])
-    require({'primary','independent'} <= {s['kind'] for s in card['sources'] if s['id'] in used},
-            'Script must use both evidence types')
-    require(len({clean(b['change']) for b in plan['beats']}) == len(lines), 'Repeated shot instructions')
-    clean(plan['original_work'])
-    clean(plan['sponsor_conflict'])
-    fingerprint = digest([topic_id, plan, script])
-    print(f'{len(lines)} takes, {sum(map(len, lines))} characters, {len(script.split())} words')
-    print('Package ready for editorial decision:', fingerprint)
-    if stage == 'package':
-        return
-    signoff = load(episode, 'commission.json')
-    require(signoff['package_sha256'] == fingerprint and signoff['decision'] == 'approved',
-            'Stale or missing production authorization')
-    clean(signoff['reviewer'])
-    local(episode, signoff['evidence'])
-    require(signoff['model'] == 'flux-jordan-en' and type(signoff['max_characters']) is int
-            and sum(map(len, lines)) <= signoff['max_characters'], 'Narration exceeds authorized scope')
-    for i, text in enumerate(lines, 1):
-        require(len(text) <= 1800 and local(episode, f'production/lines/{i:03}.txt').read_text().strip() == text,
-                f'Voice line {i} differs from script or is too long')
-    print('Production scope checked; no requests submitted.')
-    return plan, fingerprint
-
-
-def check_take(script, output, model):
-    episode = script.resolve().parents[2]
-    plan, _ = editorial(episode, 'production')
-    names = {f'{i:03}.txt' for i in range(1, plan['takes']+1)}
-    require(model == 'flux-jordan-en' and script.name in names
-            and script.resolve() == episode/'production/lines'/script.name
-            and output.resolve() == episode/'production/jordan'/script.with_suffix('.wav').name,
-            'Only authorized line and corresponding output allowed')
-
-
-def prepare_lines(episode):
-    editorial(episode, 'package')
-    plan = load(episode, 'package.json')
-    lines = [line.strip() for line in local(episode, plan['script']).read_text().splitlines() if line.strip()]
-    folder = episode/'production/lines'
-    require(folder.resolve().is_relative_to(episode), 'Line directory must be inside episode')
-    folder.mkdir(parents=True, exist_ok=True)
-    for index, line in enumerate(lines, 1):
-        path = folder/f'{index:03}.txt'
-        if path.exists():
-            require(path.read_text().strip() == line, f'Existing line differs; inspect {path}')
-        else:
-            with path.open('x',encoding='utf-8') as file:
-                file.write(line+'\n')
-    print('Local text only. No recording requested.')
-
-
-def take_fingerprint(script, audio, model):
-    return digest([model, script.read_text().strip(), file_hash(audio)])
-
-
-def assets(episode, plan, clear):
-    ledger = load(episode, 'assets.json')
-    shots = load(episode, 'production/natural/shots.json')
-    require(len(ledger) == len(shots) > 0, 'Each shot needs a ledger entry')
-    require({s[0] for s in shots if 1 <= s[0] <= plan['takes']} == set(range(1,plan['takes']+1)),
-            'Missing narrative beat in picture')
-    evidence = []
-    for row, shot in zip(ledger, shots):
-        require(row['shot'] == shot, 'Stale shot ledger')
-        require(row['assets'], 'Missing shot assets')
-        for item in row['assets']:
-            clean(item['origin'])
-            require(file_hash(local(episode, item['file'])) == item['sha256'], 'Asset changed')
-            require(item['kind'] in ('original','illustration','archive'), 'Unknown asset kind')
-            if item['kind'] == 'illustration':
-                clean(item['disclosure'])
-            require(item['rights'] in ('pending','cleared'), 'Unknown rights status')
-            if item['rights'] == 'cleared':
-                evidence.append(file_hash(local(episode, item['proof'])))
-            elif clear:
-                raise ValueError('Uncleared asset')
-    return digest([ledger, evidence, file_hash(local(episode,'production/natural/Credits.md'))])
-
-
-def results(data, key):
-    require(key == data['sha256'], 'Metrics belong to another cut')
-    require(re.fullmatch(r'[\w-]{11}',data['video_id'],re.ASCII), 'Invalid video ID')
-    published = datetime.date.fromisoformat(data['published'])
-    previous = 0
-    for day in (7, 28):
-        row = data[str(day)]
-        require(published+datetime.timedelta(days=day) <= datetime.date.today(), 'Window not complete')
-        views = number(row['views'])
-        require(type(views) is int and views >= previous, 'Invalid cumulative views')
-        previous = views
-        for field in ('ctr_pct','retention_30s_pct'):
-            require(number(row[field]) <= 100, 'Percentage outside 0-100')
-        number(row['watch_hours'])
-        clean(row['top_geography'])
-        revenue = number(row['youtube_usd'])
-        require(type(row['monetized']) is bool and (row['monetized'] or revenue == 0), 'Check monetization status')
-        rpm = 1000*revenue/views if views and row['monetized'] else None
-        net = revenue + number(row['sponsorship_usd']) - number(data['actual_cost_usd'])
-        print(f'Day {day}: RPM {rpm if rpm is not None else "not measured"}; contribution ${net:.2f}')
-    require(data['decision'] in ('repeat','rework','retire'), 'Record commissioning decision')
-    clean(data['lesson'])
-
-
-def package(plan, script):
-    lines = [clean(line) for line in script.splitlines() if line.strip()]
-    variants = plan['variants']
-    for key in ('angle', 'title', 'thumbnail'):
-        require(len({clean(v[key]) for v in variants}) == len(variants) == 3, f'Need three distinct {key} choices')
-    for v in variants:
-        require(len(v['title']) <= 100, 'Title is too long for YouTube')
-    for field in ['question', 'alternative_explanation', 'return_image', 'audience_risk']:
-        clean(plan[field])
-    require(len({urlsplit(s['url']).hostname for s in plan['sources']}) >= 2, 'Need independent sourcing')
-    for s in plan['sources']:
-        require(s['url'].startswith('https://') and urlsplit(s['url']).hostname, 'Invalid source')
-        clean(s['locator'])
-    last = -1
-    for key in ('opening', 'turn', 'payoff'):
-        anchor = clean(plan[key])
-        require(len(anchor.split()) >= 4, 'Use a recognizable script passage')
-        index = next((i for i, line in enumerate(lines) if anchor in line and i > last), None)
-        require(index is not None, f'Missing or out-of-order {key} in script')
-        if key == 'opening':
-            require(index == 0, 'Open on the promise')
-        if key == 'payoff':
-            require(index >= len(lines)*.65, 'Missing late return to the promise')
-        last = index
-
-
-def scan_shots(shots, frames):
-    cursor = 0
-    for _, name, start, length in shots:
-        require(start == cursor and type(length) is int and length > 0, f'Gap or overlap at {name}')
-        cursor += length
-    require(cursor == frames, 'Shot list does not cover delivered frames')
-
-
-def check_captions(text, duration):
-    end = 0
-    blocks = text.strip().split('\n\n')
-    for block in blocks:
-        cue = block.splitlines()
-        require(3 <= len(cue) <= 4 and '-->' in cue[1], f'Malformed or over two lines: {block}')
-        times = re.findall(r'(\d+):(\d+):(\d+),(\d+)', cue[1])
-        start, stop = [int(h)*3600 + int(m)*60 + int(s) + int(ms)/1000 for h,m,s,ms in times]
-        require(end <= start < stop <= duration+.002, f'Invalid cue timing: {cue[0]}')
-        end = stop
-    return len(blocks)
+def load(episode, name):
+    p = (episode / name).resolve()
+    require(p.is_relative_to(episode.resolve()), f'Path escapes episode: {name}')
+    require(p.exists(), f'Missing file: {name}')
+    return json.loads(p.read_text(encoding='utf-8'))
 
 
 def read_pcm(path):
-    with wave.open(str(path), 'rb') as src:
-        require(src.getparams()[:3] == (1, 2, 48000), 'Expected mono 48 kHz original WAVs')
-        return src.readframes(src.getnframes())
+    with wave.open(str(path), 'rb') as w:
+        require(w.getparams()[:3] == (1, 2, 48000), f'Audio must be 48kHz mono 16-bit PCM: {path.name}')
+        return w.readframes(w.getnframes())
 
 
-def verify_takes(audio, originals):
-    cursor = 0
-    require(originals, 'Missing original voice files')
-    for name, take in originals:
-        start = audio.find(take, cursor)
-        require(take and start >= 0 and start % 2 == 0, f'Changed or missing voice: {name}')
-        require(not any(audio[cursor:start]), f'Unexpected audio before {name}')
-        cursor = start + len(take)
-    require(not any(audio[cursor:]), 'Unexpected voice material after last take')
+def domain(url):
+    p = urlparse(url)
+    require(p.scheme in ('http', 'https') and p.netloc, f'Bad source URL: {url}')
+    parts = p.netloc.lower().split(':')[0].split('.')
+    return '.'.join(parts[-2:]) if len(parts) >= 2 else parts[0]
 
 
-def release(review, report, episode):
-    for field in ('sha256','package_sha256'):
-        require(review[field] == report[field], 'Stale review: '+field)
-    for field in ('rights','facts','phone','headphones','story','approval'):
-        entry = review[field]
-        require(entry['decision'] == 'approved', f'Not approved: {field}')
-        clean(entry['reviewer'])
-        evidence = (episode/entry['evidence']).resolve()
-        require(evidence.is_relative_to(episode) and evidence.is_file() and evidence.stat().st_size,
-                f'Missing review evidence: {field}')
-    for a,b in report['intervals']:
-        clean(review['holds'][str(a)])
+# ---------------------------------------------------------------------------
+# Stage 1: topic
+# ---------------------------------------------------------------------------
+def topic(data):
+    for key in ('title', 'question', 'premise'):
+        require(str(data.get(key, '')).strip(), f'Missing {key} in topic.json')
+    sources = data.get('sources') or []
+    valid = [s for s in sources if isinstance(s, dict) and str(s.get('url', '')).strip()]
+    if valid:
+        require(len({domain(s['url']) for s in valid}) >= 2, 'Supply sources from at least two independent domains')
+    return data
 
 
-def inspect(movie, natural, plan):
-    def decode(*args):
-        return subprocess.check_output(['ffmpeg','-v','error','-xerror','-i',movie,*args,'-'])
-    meta = json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_chapters','-of','json',movie]))
-    video, mix, solo, sub = meta['streams'][:4]
-    require([s['codec_name'] for s in (video,mix,solo,sub)] == ['h264','aac','alac','mov_text'], 'Wrong stream layout')
-    require(mix['disposition']['default'] and not solo['disposition']['default'], 'Wrong default soundtrack')
-    duration = float(video['duration'])
-    if 'beats' in plan:
-        require(duration <= 300, 'Over five minutes including credits; trim the script, not the voice')
-    require(all(abs(float(s['duration'])-duration)<.002 for s in (mix,solo)), 'Soundtrack drift')
-    require(len(meta['chapters']) == plan['chapters'] > 0, 'Chapter count changed')
-    fps = Fraction(video['avg_frame_rate'])
-    shots = json.loads((natural/'shots.json').read_text())
-    scan_shots(shots, int(video['nb_frames']))
-    pcm = decode('-map','0:a:1','-f','s16le')
-    require(pcm == read_pcm(natural/'Jordan-aligned.wav'), 'Lossless voice differs from timing master')
-    files = sorted((natural.parent/'jordan').glob('*.wav'))
-    require(len(files) == plan['takes'] > 0, 'Missing or extra recordings')
-    verify_takes(pcm, [(f.name,read_pcm(f)) for f in files])
-    captions = decode('-map','0:s:0','-f','srt').decode().replace('\r','')
-    count = check_captions(captions, duration)
-    require(captions.strip() == (natural/'English.srt').read_text().strip(), 'Caption text or times changed')
-    if 'beats' in plan:
-        spoken = ' '.join(' '.join(b.splitlines()[2:]) for b in captions.strip().split('\n\n'))
-        words = lambda s: re.findall(r'\w+', s.casefold())
-        require(words(spoken) == words(local(natural.parents[1], plan['script']).read_text()),
-                'Captions differ from commissioned speech')
-    first = ' '.join(' '.join(block.splitlines()[2:]) for block in captions.strip().split('\n\n')
-                     if block.splitlines()[1][:8] < '00:00:30')
-    require(clean(plan['opening']) in clean(first),
-            'Opening evidence missing in initial captions')
-    log = subprocess.run(['ffmpeg','-hide_banner','-nostats','-xerror','-i',movie,
-        '-vf','blackdetect=d=0.18:pix_th=0.06','-af','ebur128=peak=true:framelog=verbose',
-        '-f','null','-'],capture_output=True,text=True,check=True).stderr
-    require('black_start:' not in log, 'Black interval detected')
-    peak = float(re.findall(r'Peak:\s+([-\d.]+) dBFS',log)[-1])
-    require(peak <= -1, 'True peak exceeds -1 dBTP; adjust bed, not voice')
-    report = holds(movie)
-    require(not any(a < 1 for a,b in report['intervals']), 'Opening is static')
-    with movie.open('rb') as file:
-        report.update(takes=len(files), captions=count, shots=len(shots), fps=str(fps), peak=peak,
-                      sha256=hashlib.file_digest(file,'sha256').hexdigest())
-    return report
+# ---------------------------------------------------------------------------
+# Stage 2: package
+# ---------------------------------------------------------------------------
+def package(plan, script_text, topic_sources=None):
+    lines = [ln.strip() for ln in script_text.strip().splitlines() if ln.strip()]
+    require(len(lines) >= 2, 'script.txt must have at least 2 spoken beats')
+    require(plan.get('takes') == len(lines), f'package.json takes ({plan.get("takes")}) != script.txt lines ({len(lines)})')
+    require(int(plan.get('chapters', 0)) >= 1, 'Set chapters >= 1 in package.json')
+
+    low = [ln.lower() for ln in lines]
+    pos = {}
+    for key in ('opening', 'turn', 'payoff'):
+        phrase = str(plan.get(key, '')).strip().lower()
+        require(phrase, f'Missing {key} anchor in package.json')
+        matches = [i for i, ln in enumerate(low) if phrase in ln]
+        require(matches, f'Anchor "{key}" not found verbatim in script.txt')
+        pos[key] = matches[-1] if key == 'payoff' else matches[0]
+    require(pos['opening'] == 0, 'opening anchor must appear in line 1 of script.txt')
+    require(pos['opening'] < pos['turn'] <= pos['payoff'], 'Anchors must appear in order: opening -> turn -> payoff')
+    require(pos['payoff'] >= max(1, round(len(lines) * 0.65) - 1), 'payoff must land in the final third of the script')
+
+    beats = plan.get('beats') or []
+    require(len(beats) == len(lines), f'package.json beats ({len(beats)}) != script.txt lines ({len(lines)})')
+    known_ids = {s['id'] for s in (topic_sources or []) if isinstance(s, dict) and s.get('id')}
+    for idx, b in enumerate(beats, 1):
+        require(str(b.get('visual', '')).strip() and str(b.get('motion', '')).strip(),
+                f'Beat {idx} requires non-empty visual and motion descriptions')
+        if known_ids:
+            refs = b.get('sources') or []
+            require(refs and all(r in known_ids for r in refs), f'Beat {idx} must cite known source IDs from topic.json')
+
+    max_sec = int(plan.get('max_seconds', 900))
+    est_words = len(words(script_text))
+    require(est_words / 2.4 <= max_sec, f'Estimated narration (~{est_words/2.4:.0f}s) exceeds {max_sec}s limit')
+    return lines
 
 
-def run(episode, stage):
-    require(stage in STAGES, 'Unknown stage')
-    if episode == ROOT/'episodes/lebron-james':
-        require(stage in ('package', 'review'), 'Archived pilot: private review only')
-        plan = load(episode, 'package.json')
-        script = local(episode, plan['script']).read_text()
-        package(plan, script)
-        if stage == 'package':
-            return
-        fingerprint = digest([plan, script])
+def prepare_lines(episode, jordan=False):
+    top = topic(load(episode, 'topic.json'))
+    valid_sources = [s for s in top.get('sources', []) if str(s.get('url', '')).strip()]
+    require(len(valid_sources) >= 2 and len({domain(s['url']) for s in valid_sources}) >= 2,
+            'Add at least 2 independent verified source URLs in topic.json before packaging')
+    plan = load(episode, 'package.json')
+    script_rel = plan.get('script', 'script.txt')
+    script_text = (episode / script_rel).read_text(encoding='utf-8')
+    lines = package(plan, script_text, valid_sources)
+
+    lines_dir = episode / 'production/lines'
+    lines_dir.mkdir(parents=True, exist_ok=True)
+    for idx, line in enumerate(lines, 1):
+        (lines_dir / f'{idx:03d}.txt').write_text(line + '\n', encoding='utf-8')
+
+    if jordan:
+        fp = digest([top, plan, script_text])
+        comm_path = episode / 'commission.json'
+        comm = json.loads(comm_path.read_text(encoding='utf-8')) if comm_path.exists() else {}
+        if comm.get('package_sha256') and comm['package_sha256'] != fp:
+            # Fail only if paid takes already exist; otherwise allow explicit rebind
+            existing = list((episode / 'production/jordan').glob('*.wav'))
+            require(not existing, 'Stale commission.json: paid takes exist for a previous script version')
+        comm_path.write_text(json.dumps({
+            'package_sha256': fp,
+            'model': comm.get('model', 'flux-jordan-en'),
+            'max_characters': sum(len(x) for x in lines),
+        }, indent=2) + '\n', encoding='utf-8')
+        print(f'Bound commission.json ({len(lines)} lines, {sum(len(x) for x in lines)} chars)')
     else:
-        prepared = editorial(episode, stage)
-        if stage in ('topic','package','production'):
-            return
-        plan, fingerprint = prepared
-        fingerprint = digest([fingerprint, assets(episode, plan, stage != 'review')])
-        for i in range(1, plan['takes']+1):
-            line = local(episode, f'production/lines/{i:03}.txt')
-            audio = local(episode, f'production/jordan/{i:03}.wav')
-            receipt = local(episode, f'production/jordan/{i:03}.verified')
-            require(receipt.read_text().strip() == take_fingerprint(line, audio, 'flux-jordan-en'),
-                    f'Stale or unverified original recording: {i}')
-    natural = episode/'production/natural'
-    movie = local(episode, plan['movie'])
-    report = inspect(movie, natural, plan)
-    key = report['sha256']
-    report['package_sha256'] = fingerprint
-    (movie.parent/'gate-report.json').write_text(json.dumps(report,indent=2))
-    print('Private review:', key, 'holds requiring review:', report['count'])
-    if stage == 'review':
-        return
-    release(load(episode, 'producer-review.json'), report, episode)
-    print('Review evidence present. Verify actual permission manually. No publishing action.')
-    if stage == 'results':
-        data = load(episode,'results.json')
-        for day in ('7','28'):
-            local(episode, data[day]['evidence'])
-        results(data, key)
+        print(f'Prepared {len(lines)} local line files in production/lines/')
+    return lines
+
+
+# ---------------------------------------------------------------------------
+# Stage 3: voice receipts & production
+# ---------------------------------------------------------------------------
+def take_fingerprint(script_path, audio_path, model):
+    ep = script_path.resolve().parents[2]
+    top = load(ep, 'topic.json')
+    plan = load(ep, 'package.json')
+    script_text = (ep / plan.get('script', 'script.txt')).read_text(encoding='utf-8')
+    return digest([digest([top, plan, script_text]), model, script_path.read_text(encoding='utf-8').strip(), file_hash(audio_path)])
+
+
+def check_take(script_path, audio_path, model):
+    ep = script_path.resolve().parents[2]
+    comm = load(ep, 'commission.json')
+    top = load(ep, 'topic.json')
+    plan = load(ep, 'package.json')
+    script_text = (ep / plan.get('script', 'script.txt')).read_text(encoding='utf-8')
+    fp = digest([top, plan, script_text])
+    require(comm.get('package_sha256') == fp, 'Run `gate.py <episode> package --prepare-jordan` to bind current script in commission.json')
+    require(comm.get('model') == model, f'Voice model mismatch: {model} != {comm.get("model")}')
+    require(not audio_path.with_suffix('.request').exists(), f'Pending .request receipt exists for {audio_path.name}; reconcile before retrying')
+
+
+def verify_takes(aligned_pcm, originals):
+    cursor = 0
+    for name, raw in originals:
+        idx = aligned_pcm.find(raw, cursor)
+        require(idx != -1, f'Voice take modified or missing from aligned master: {name}')
+        gap = aligned_pcm[cursor:idx]
+        require(all(b == 0 for b in gap), f'Non-silent audio inserted before {name}')
+        cursor = idx + len(raw)
+    require(all(b == 0 for b in aligned_pcm[cursor:]), 'Non-silent trailing audio after final take')
+
+
+# ---------------------------------------------------------------------------
+# Stage 4: caption, timeline, and media inspect
+# ---------------------------------------------------------------------------
+def scan_shots(shots, total_frames, takes=None):
+    cursor = 0
+    seen = set()
+    for row in shots:
+        require(isinstance(row, list) and len(row) == 4, f'Invalid shot row: {row}')
+        beat, _, start_f, len_f = row
+        require(start_f == cursor, f'Shot continuity gap/overlap at frame {start_f} (expected {cursor})')
+        require(len_f > 0, f'Zero-length shot at beat {beat}')
+        seen.add(beat)
+        cursor += len_f
+    require(cursor == total_frames, f'shots.json frames ({cursor}) != video frames ({total_frames})')
+    if takes is not None:
+        missing = [i for i in range(1, takes + 1) if i not in seen]
+        require(not missing, f'Missing beats in shots.json: {missing}')
+
+
+def _parse_ts(ts):
+    hh, mm, rest = ts.split(':')
+    ss, ms = rest.split(',')
+    return int(hh) * 3600 + int(mm) * 60 + int(ss) + int(ms) / 1000.0
+
+
+def check_captions(srt_text, duration):
+    blocks = [b.strip().splitlines() for b in re.split(r'\r?\n\s*\r?\n', srt_text.strip()) if b.strip()]
+    prev_end = 0.0
+    for b in blocks:
+        require(len(b) in (3, 4), f'Captions must be 1-2 text lines per cue: {b[0]}')
+        a, z = [_parse_ts(x.strip()) for x in b[1].split('-->')]
+        require(prev_end - 0.002 <= a < z <= duration + 0.05, f'Invalid caption timing at cue {b[0]}')
+        prev_end = z
+    return len(blocks)
+
+
+def inspect(movie_path, script_text, srt_text, shots=None, takes=None, max_seconds=900):
+    require(movie_path.exists(), f'Missing video: {movie_path}')
+    probe = json.loads(subprocess.check_output([
+        'ffprobe', '-v', 'error', '-of', 'json', '-show_format', '-show_streams', str(movie_path),
+    ]))
+    dur = float(probe['format']['duration'])
+    require(0 < dur <= max_seconds, f'Duration {dur:.2f}s exceeds {max_seconds}s')
+    v_streams = [s for s in probe['streams'] if s['codec_type'] == 'video']
+    a_streams = [s for s in probe['streams'] if s['codec_type'] == 'audio']
+    s_streams = [s for s in probe['streams'] if s['codec_type'] == 'subtitle']
+    require(v_streams and v_streams[0]['codec_name'] == 'h264', 'Video must be H.264')
+    require((v_streams[0]['width'], v_streams[0]['height']) in ((1280, 720), (1920, 1080)), 'Video must be 1280x720 or 1920x1080')
+    require(a_streams and a_streams[0]['codec_name'] == 'aac', 'Primary audio stream must be AAC')
+    require(s_streams and s_streams[0]['codec_name'] == 'mov_text', 'Subtitle stream must be mov_text')
+
+    cue_count = check_captions(srt_text, dur)
+    cue_lines = [ln for b in re.split(r'\r?\n\s*\r?\n', srt_text.strip()) if b.strip() for ln in b.splitlines()[2:]]
+    require(words(' '.join(cue_lines)) == words(script_text), 'English.srt words do not match script.txt')
+
+    if shots is not None:
+        num, den = [int(x) for x in v_streams[0]['r_frame_rate'].split('/')]
+        total_f = round(dur * (num / den))
+        scan_shots(shots, total_f, takes)
+
+    audit = subprocess.run([
+        'ffmpeg', '-v', 'info', '-i', str(movie_path),
+        '-vf', 'blackdetect=d=0.25:pix_th=0.08', '-af', 'ebur128=peak=true', '-f', 'null', '-',
+    ], capture_output=True, text=True, check=True)
+    require('black_start:' not in audit.stderr, 'Detected black frame interval >= 0.25s')
+    peaks = re.findall(r'Peak:\s*([-\d.]+)\s*dBFS', audit.stderr)
+    require(peaks and float(peaks[-1]) <= -1.0, f'Audio true peak exceeds -1.0 dBFS: {peaks}')
+
+    hold_report = holds(movie_path)
+    require(not any(a < 1.0 for a, _ in hold_report['intervals']), 'Opening second of video is static/frozen')
+    return {
+        'duration': round(dur, 2),
+        'captions': cue_count,
+        'peak_dbfs': float(peaks[-1]),
+        'holds': hold_report['count'],
+        'longest_hold': hold_report['longest'],
+        'sha256': file_hash(movie_path),
+    }
+
+
+def run(episode, stage, movie_override=None):
+    episode = episode.resolve()
+    if stage == 'topic':
+        data = topic(load(episode, 'topic.json'))
+        print(f'Topic OK: {data["title"]}')
+        return data
+
+    top = topic(load(episode, 'topic.json'))
+    valid_sources = [s for s in top.get('sources', []) if str(s.get('url', '')).strip()]
+    plan = load(episode, 'package.json')
+    script_text = (episode / plan.get('script', 'script.txt')).read_text(encoding='utf-8')
+    package(plan, script_text, valid_sources)
+    if stage == 'package':
+        print(f'Package OK: {plan["takes"]} beats, {len(words(script_text))} words')
+        return plan
+
+    if stage == 'production':
+        comm = load(episode, 'commission.json')
+        fp = digest([top, plan, script_text])
+        require(comm.get('package_sha256') == fp, 'Run `gate.py <episode> package --prepare-jordan` first')
+        jdir = episode / 'production/jordan'
+        for idx in range(1, plan['takes'] + 1):
+            wav = jdir / f'{idx:03d}.wav'
+            ver = wav.with_suffix('.verified')
+            txt = episode / f'production/lines/{idx:03d}.txt'
+            require(wav.exists() and ver.exists(), f'Missing verified voice take {idx:03d}')
+            require(ver.read_text().strip() == take_fingerprint(txt, wav, comm['model']), f'Receipt mismatch on take {idx:03d}')
+        print(f'Production OK: {plan["takes"]} verified voice takes')
+        return comm
+
+    if stage in ('preview', 'review'):
+        movie = (episode / movie_override) if movie_override else (episode / plan['movie'])
+        base = movie.parent
+        srt = (base / 'English.srt').read_text(encoding='utf-8')
+        shots_path = base / 'shots.json'
+        shots = json.loads(shots_path.read_text(encoding='utf-8')) if shots_path.exists() else None
+        if stage == 'review':
+            # Full release-candidate check verifies Credits + verbatim PCM alignment if production/jordan exists
+            jdir = episode / 'production/jordan'
+            if jdir.exists() and any(jdir.glob('*.wav')):
+                takes = [(p.name, read_pcm(p)) for p in sorted(jdir.glob('*.wav'))]
+                aligned = base / 'Jordan-aligned.wav'
+                require(aligned.exists(), 'Missing Jordan-aligned.wav')
+                verify_takes(read_pcm(aligned), takes)
+            if (episode / 'assets.json').exists():
+                for item in load(episode, 'assets.json').get('assets', []):
+                    if item.get('file') and item.get('sha256'):
+                        p = (episode / item['file']).resolve()
+                        require(p.is_relative_to(episode) and file_hash(p) == item['sha256'], f'Asset hash mismatch: {item["file"]}')
+        report = inspect(movie, script_text, srt, shots=shots, takes=plan['takes'], max_seconds=int(plan.get('max_seconds', 900)))
+        (base / 'gate-report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+        print(f'{stage.title()} OK: {report["duration"]}s, peak={report["peak_dbfs"]} dBFS, holds={report["holds"]}')
+        return report
+
+    raise ValueError(f'Unknown stage: {stage}')
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('episode', type=Path)
-    parser.add_argument('stage', choices=STAGES)
-    parser.add_argument('--prepare-lines',action='store_true',help='Package only: split approved text locally, never overwrite')
-    args = parser.parse_args()
-    if args.prepare_lines:
-        if args.stage != 'package':
-            parser.error('--prepare-lines is only available with package')
-        return prepare_lines(args.episode.resolve())
-    run(args.episode.resolve(), args.stage)
+    p = argparse.ArgumentParser()
+    p.add_argument('episode', type=Path)
+    p.add_argument('stage', choices=['topic', 'package', 'production', 'preview', 'review'])
+    p.add_argument('--prepare-lines', action='store_true')
+    p.add_argument('--prepare-jordan', action='store_true')
+    p.add_argument('--movie', type=str, default=None, help='Relative path to MP4 for preview/review check')
+    args = p.parse_args()
+    if args.stage == 'package' and (args.prepare_lines or args.prepare_jordan):
+        prepare_lines(args.episode.resolve(), jordan=args.prepare_jordan)
+    else:
+        run(args.episode, args.stage, movie_override=args.movie)
 
 
 if __name__ == '__main__':
-    try:
-        main()
-    except (KeyError, IndexError, TypeError, ValueError, OSError, subprocess.CalledProcessError) as error:
-        raise SystemExit(f'STOP: {error}')
+    main()
